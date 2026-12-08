@@ -1,0 +1,20 @@
+services:
+  practice-tracks:
+    build: .
+    image: practice-tracks:latest
+    container_name: practice-tracks
+    ports:
+      - "8000:8000"
+    volumes:
+      - practice-data:/data
+    environment:
+      PRACTICE_DB_PATH: /data/practice.db
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2).status == 200 else 1)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  practice-data:
